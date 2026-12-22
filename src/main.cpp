@@ -27,12 +27,33 @@ int main() {
     std::vector<Sponsor*> sponsors;
     std::vector<Bateau*> bateaux;
 
+    struct CategorieInitiale {
+    std::string nom;
+    std::string typeCoque;
+    int minimumMm;
+    int maximumMm;
+};
+
+const CategorieInitiale categoriesInitiales[] = {
+    {"Ultim",         "multi", 24000, 40000},
+    {"IMOCA",         "mono",  18280, 23999},
+    {"Ocean Fifty",   "multi", 15230, 18279},
+    {"Class40",       "mono",  12190, 15229},
+    {"Vintage Mono",  "mono",   2000, 12189},
+    {"Vintage Multi", "multi",  2000, 12189}
+};
+
+for (const CategorieInitiale& c : categoriesInitiales) {
+    categories.push_back(course.ajouterCategorie(
+        std::make_unique<Categorie>(
+            c.nom, c.typeCoque, c.minimumMm, c.maximumMm)));
+}
+
     int choix = -1;
 
     while (choix != 0) {
         std::cout << "\n--- Route du Rhum ---\n"
-                  << "1. Ajouter une categorie\n"
-                  << "2. Afficher les categories\n"
+                  << "1. Afficher les categories\n"
                   << "3. Ajouter un skipper\n"
                   << "4. Ajouter un routeur\n"
                   << "5. Ajouter un sponsor\n"
@@ -57,51 +78,7 @@ int main() {
             continue;
         }
 
-        if (choix == 1) {
-            std::string nom;
-            std::string typeCoque;
-            int minimum;
-            int maximum;
-
-            std::cout << "Nom : ";
-            std::getline(std::cin >> std::ws, nom);
-
-            std::cout << "Type de coque (mono ou multi) : ";
-            std::getline(std::cin >> std::ws, typeCoque);
-
-            std::cout << "Longueur minimale en mm : ";
-            if (!(std::cin >> minimum)) {
-                if (std::cin.eof()) {
-                    break;
-                }
-                std::cin.clear();
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-                std::cout << "Longueur invalide.\n";
-                continue;
-            }
-
-            std::cout << "Longueur maximale en mm : ";
-            if (!(std::cin >> maximum)) {
-                if (std::cin.eof()) {
-                    break;
-                }
-                std::cin.clear();
-                std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-                std::cout << "Longueur invalide.\n";
-                continue;
-            }
-
-            if (minimum <= 0 || maximum < minimum) {
-                std::cout << "Bornes invalides.\n";
-                continue;
-            }
-
-            Categorie* categorie = course.ajouterCategorie(
-                std::make_unique<Categorie>(nom, typeCoque, minimum, maximum));
-
-            categories.push_back(categorie);
-            std::cout << "Categorie ajoutee.\n";
-        } else if (choix == 2) {
+       if (choix == 1) {
             if (categories.empty()) {
                 std::cout << "Aucune categorie enregistree.\n";
             }
