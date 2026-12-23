@@ -12,6 +12,7 @@ bool lireEntier(int& nombre) {
     }
 
     if (!std::cin.eof()) {
+        // On vide la saisie invalide pour pouvoir reprendre au menu.
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "Saisissez un nombre.\n";

@@ -91,6 +91,7 @@ bool Bateau::enregistrerAbandon() {
 }
 
 void Bateau::verrouillerAssociations() {
+    // Les associations ne changent plus une fois le bateau inscrit.
     inscrit = true;
 }
 
