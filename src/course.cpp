@@ -109,6 +109,7 @@ Bateau* Course::ajouterBateau(std::unique_ptr<Bateau>& bateau) {
             }
         }
 
+        // Un routeur ne peut suivre que trois bateaux dans la course.
         if (nombreBateaux >= 3) {
             return nullptr;
         }
@@ -128,6 +129,7 @@ Bateau* Course::ajouterBateau(std::unique_ptr<Bateau>& bateau) {
         }
     }
 
+    // La course prend possession du bateau seulement si tout est valide.
     Bateau* pointeur = bateau.get();
     bateaux.push_back(std::move(bateau));
     pointeur->verrouillerAssociations();
@@ -138,6 +140,7 @@ std::optional<Classement> Course::calculerClassementAbsolu() const {
     Classement classement;
 
     for (const auto& bateau : bateaux) {
+        // On attend tous les resultats avant de publier le classement.
         if (bateau->getEtat() == EtatBateau::EN_ATTENTE) {
             return std::nullopt;
         }
@@ -200,6 +203,7 @@ void Course::afficherClassement(const Classement& classement) const {
     std::size_t rang = 0;
 
     for (std::size_t i = 0; i < classement.size(); i++) {
+        // Les bateaux avec le meme temps gardent le meme rang.
         if (i == 0 ||
             classement[i]->getTempsSecondes() != classement[i - 1]->getTempsSecondes()) {
             rang = i + 1;
